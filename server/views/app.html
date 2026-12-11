@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Main app page (signed-in users only). The logic is in public/js/app.js -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My lists · To-Do</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <strong>To-Do</strong>
+    <span id="user-email"></span>
+    <button id="logout">Log out</button>
+  </header>
+
+  <p id="message" class="error" role="alert"></p>
+
+  <main class="layout">
+    <!-- Left side (top on phones): all lists -->
+    <nav class="card" aria-label="Your lists">
+      <h2>Your lists</h2>
+      <form id="new-list" class="row">
+        <input id="new-list-name" maxlength="100" placeholder="New list name" aria-label="New list name">
+        <button class="primary">Create</button>
+      </form>
+      <ul id="lists"></ul>
+    </nav>
+
+    <!-- Right side: the selected list -->
+    <section class="card">
+      <p id="empty">Create a list to get started.</p>
+      <div id="list-view" hidden>
+        <div class="title-row">
+          <h1 id="list-title"></h1>
+          <button id="rename-list">Rename</button>
+          <button id="delete-list" class="danger">Delete list</button>
+        </div>
+        <p id="open-count" aria-live="polite"></p>
+
+        <form id="new-item" class="row">
+          <input id="new-item-text" maxlength="500" placeholder="What needs doing?" aria-label="New item">
+          <button class="primary">Add</button>
+        </form>
+
+        <div class="filters" role="group" aria-label="Filter items">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="open" aria-pressed="false">Open</button>
+          <button data-filter="done" aria-pressed="false">Done</button>
+          <button id="clear-done">Clear completed</button>
+        </div>
+
+        <ul id="items"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pop-up for renaming a list -->
+  <dialog id="rename-dialog" aria-labelledby="rename-heading">
+    <form method="dialog">
+      <h2 id="rename-heading">Rename list</h2>
+      <input id="rename-input" maxlength="100" aria-label="List name">
+      <div class="row end">
+        <button value="cancel">Cancel</button>
+        <button value="ok" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation before deleting a list -->
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <form method="dialog">
+      <h2 id="delete-heading">Delete this list?</h2>
+      <p id="delete-text"></p>
+      <div class="row end">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="ok" class="danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

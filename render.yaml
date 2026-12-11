@@ -1,0 +1,16 @@
+# Render "Blueprint": describes how to host the app.
+services:
+  - type: web
+    name: todo-app
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false   # you type this into Render; it is never stored in the repo

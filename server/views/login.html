@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Log in page. The form logic is in public/js/auth.js -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · To-Do</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth">
+  <main class="card">
+    <h1>Log in to your lists</h1>
+    <!-- novalidate: we show our own clear error messages instead -->
+    <form id="auth-form" data-action="login" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      
+      <p id="error" class="error" role="alert"></p>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+    <p>New here? <a href="/signup">Create an account</a></p>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

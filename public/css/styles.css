@@ -1,0 +1,738 @@
+
+/* ========================================
+   1. THEME
+======================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f7fc;
+  --surface: #ffffff;
+  --surface-soft: #f0f4ff;
+
+  --text: #17233c;
+  --muted: #718096;
+
+  --border: #e3e8f1;
+
+  --primary: #3563e9;
+  --primary-hover: #2853d5;
+  --primary-soft: #eaf0ff;
+
+  --danger: #d64545;
+  --danger-soft: #fff0f0;
+
+  --success: #18865b;
+
+  --shadow: 0 4px 20px rgba(28, 44, 80, 0.05);
+  --shadow-hover: 0 7px 24px rgba(28, 44, 80, 0.09);
+
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #101522;
+    --surface: #1a2232;
+    --surface-soft: #222d42;
+
+    --text: #edf1fa;
+    --muted: #a0abc0;
+
+    --border: #303b50;
+
+    --primary: #7596ff;
+    --primary-hover: #8ba6ff;
+    --primary-soft: #26365d;
+
+    --danger: #ff8888;
+    --danger-soft: #42282e;
+
+    --success: #5ac99a;
+
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 7px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+
+/* ========================================
+   2. GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 1.55rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   3. BUTTONS AND INPUTS
+======================================== */
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 550;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-soft);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+button.danger {
+  color: var(--danger);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+button[aria-pressed="true"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   4. REUSABLE COMPONENTS
+======================================== */
+
+.card {
+  min-width: 0;
+  padding: 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.row input {
+  flex: 1;
+}
+
+.end {
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+.hint,
+.muted {
+  color: var(--muted);
+}
+
+
+/* ========================================
+   5. HEADER
+======================================== */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 76px;
+  margin: auto;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header strong {
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  color: var(--primary);
+}
+
+header span {
+  margin-left: auto;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+header button {
+  min-height: 38px;
+}
+
+
+/* ========================================
+   6. DASHBOARD
+======================================== */
+
+#message {
+  max-width: 1100px;
+  margin: 0.75rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Main two-column layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem 3rem;
+}
+
+/* Sidebar */
+
+.layout nav.card {
+  padding: 1.2rem;
+}
+
+.layout nav h2 {
+  margin-bottom: 1.1rem;
+  font-size: 1.05rem;
+}
+
+#new-list {
+  margin-bottom: 1.2rem;
+}
+
+#new-list input {
+  font-size: 0.9rem;
+}
+
+#new-list button {
+  padding: 0.55rem 0.75rem;
+}
+
+/* Lists */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#lists {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.list-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.8rem;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.list-button:hover {
+  background: var(--surface-soft);
+}
+
+.list-button[aria-current] {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 650;
+}
+
+.badge {
+  flex-shrink: 0;
+  min-width: 25px;
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* Main task panel */
+
+.layout > section.card {
+  min-height: 430px;
+  padding: 1.6rem;
+}
+
+#empty {
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+  margin: 0;
+  padding: 2rem;
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  text-align: center;
+}
+
+/* Selected list heading */
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.title-row h1 {
+  flex: 1 1 100%;
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.title-row button {
+  font-size: 0.85rem;
+}
+
+#open-count {
+  margin: 0 0 1.4rem;
+  font-size: 0.9rem;
+}
+
+/* Add task form */
+
+#new-item {
+  padding: 0.45rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+#new-item input {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#new-item button {
+  min-width: 75px;
+}
+
+/* Filters */
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filters button {
+  min-height: 36px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+#clear-done {
+  margin-left: auto;
+  color: var(--muted);
+  border-color: transparent;
+  background: transparent;
+}
+
+#clear-done:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Task items */
+
+#items {
+  margin-top: 0.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 58px;
+  padding: 0.55rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item input[type="checkbox"] {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.item label {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.item.done label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+
+/* ========================================
+   7. LOGIN AND SIGN-UP
+======================================== */
+
+body.auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      var(--primary-soft),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+.auth .card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.2rem;
+  border-radius: 18px;
+  box-shadow: var(--shadow-hover);
+}
+
+.auth h1 {
+  margin-bottom: 0.5rem;
+  font-size: 1.7rem;
+}
+
+.auth .card > p {
+  margin: 1.4rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.auth label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth input {
+  margin-bottom: 0.5rem;
+}
+
+.auth button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth .hint {
+  margin: -0.1rem 0 0;
+  font-size: 0.82rem;
+}
+
+.auth .error {
+  margin: 0;
+}
+
+
+/* ========================================
+   8. DIALOGS
+======================================== */
+
+dialog {
+  width: min(90vw, 400px);
+  padding: 1.5rem;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: var(--shadow-hover);
+}
+
+dialog::backdrop {
+  background: rgba(12, 20, 38, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+  margin-bottom: 0.7rem;
+  font-size: 1.2rem;
+}
+
+dialog p {
+  font-size: 0.92rem;
+}
+
+
+/* ========================================
+   9. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 760px) {
+  header {
+    min-height: 68px;
+    padding: 0 1rem;
+  }
+
+  #message {
+    padding: 0 1rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0 1rem 2rem;
+  }
+
+  .layout nav.card {
+    padding: 1rem;
+  }
+
+  .layout > section.card {
+    min-height: 350px;
+    padding: 1.2rem;
+  }
+
+  #lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .list-button {
+    min-height: 45px;
+  }
+
+  #empty {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  header {
+    gap: 0.5rem;
+  }
+
+  header strong {
+    font-size: 1.15rem;
+  }
+
+  header span {
+    max-width: 130px;
+    font-size: 0.78rem;
+  }
+
+  header button {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  #lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title-row h1 {
+    font-size: 1.35rem;
+  }
+
+  .filters {
+    gap: 0.3rem;
+  }
+
+  .filters button {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  #clear-done {
+    margin-left: 0;
+  }
+
+  #new-list,
+  #new-item {
+    gap: 0.4rem;
+  }
+
+  .auth .card {
+    padding: 1.5rem;
+  }
+
+  .auth h1 {
+    font-size: 1.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
