@@ -736,3 +736,79 @@ dialog p {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* Judge demo account */
+.demo-account {
+  margin-top: 24px;
+  padding: 18px;
+  background: #f3f6fc;
+  border: 1px solid #dce5f5;
+  border-radius: 12px;
+}
+
+.demo-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.demo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: #e0eaff;
+  color: #2563eb;
+  border-radius: 9px;
+}
+
+.demo-heading h2 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.demo-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.demo-credentials {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.demo-field span {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.demo-field strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  color: #1e293b;
+}
+
+
+.auth-footer {
+  margin-top: 20px;
+  text-align: center;
+}
